@@ -1,0 +1,14 @@
+<mvc:View xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:macros="sap.fe.macros" xmlns:html="http://www.w3.org/1999/xhtml" controllerName="lhindcinema.ext.main.Main">
+        <Panel id="navPanel" headerText="Navigation" class="sapUiMediumMargin" height="auto" expandable="false" width="auto">
+            <content>
+                <HBox id="buttonContainer" class="sapUiTinyMargin" justifyContent="Start" alignItems="Center" wrap="Wrap">
+                    <Button id="btnTags" text="Manage Tags" press=".onManageTags" icon="sap-icon://tag" class="sapUiTinyMarginEnd"/>
+                    <Button id="btnActors" text="Manage Actors" press=".onManageActors" icon="sap-icon://employee"/>
+                </HBox>
+            </content>
+        </Panel>
+        <macros:Page id="Page" title="Sales">
+        	<macros:FilterBar metaPath="@com.sap.vocabularies.UI.v1.SelectionFields" id="FilterBar" />
+            <macros:Chart id="Chart" metaPath="@com.sap.vocabularies.UI.v1.Chart#chartDefault" contextPath="/ZCDS_EH_MOVIES" filterBar="FilterBar" personalization="Type,Item,Sort" selectionMode="Single" selectionChange="onChartSelect"/>
+        </macros:Page>
+</mvc:View>
