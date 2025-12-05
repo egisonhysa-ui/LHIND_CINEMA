@@ -60,7 +60,8 @@
         "sap.m": {},
         "sap.ui.core": {},
         "sap.fe.core": {},
-        "sap.fe.macros": {}
+        "sap.fe.macros": {},
+        "sap.fe.templates": {}
       }
     },
     "contentDensities": {
@@ -98,6 +99,26 @@
           "name": "ZCDS_EH_MOVIESMain",
           "pattern": ":?query:",
           "target": "ZCDS_EH_MOVIESMain"
+        },
+        {
+          "name": "VH_HALLSPage",
+          "pattern": "VH_HALLS:?query:",
+          "target": "VH_HALLSPage"
+        },
+        {
+          "name": "VH_CATEGORIESPage",
+          "pattern": "VH_CATEGORIES:?query:",
+          "target": "VH_CATEGORIESPage"
+        },
+        {
+          "name": "VH_CATEGORIESObjectPage",
+          "pattern": "VH_CATEGORIES({CategoryID}):?query:",
+          "target": "VH_CATEGORIESObjectPage"
+        },
+        {
+          "name": "VH_HALLSObjectPage",
+          "pattern": "VH_HALLS({VH_HALLSKey},IsActiveEntity={IsActiveEntity}):?query:",
+          "target": "VH_HALLSObjectPage"
         }
       ],
       "targets": {
@@ -107,9 +128,78 @@
           "name": "sap.fe.core.fpm",
           "options": {
             "settings": {
-              "navigation": {},
+              "navigation": {
+                "VH_HALLS": {
+                  "detail": {
+                    "route": "VH_HALLSPage"
+                  }
+                },
+                "VH_CATEGORIES": {
+                  "detail": {
+                    "route": "VH_CATEGORIESPage"
+                  }
+                }
+              },
               "contextPath": "/ZCDS_EH_MOVIES",
               "viewName": "lhindcinema.ext.main.Main"
+            }
+          }
+        },
+        "VH_HALLSPage": {
+          "type": "Component",
+          "id": "VH_HALLSPage",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "navigation": {
+                "VH_HALLS": {
+                  "detail": {
+                    "route": "VH_HALLSObjectPage"
+                  }
+                }
+              },
+              "contextPath": "/VH_HALLS",
+              "variantManagement": "Page"
+            }
+          }
+        },
+        "VH_CATEGORIESPage": {
+          "type": "Component",
+          "id": "VH_CATEGORIESPage",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "navigation": {
+                "VH_CATEGORIES": {
+                  "detail": {
+                    "route": "VH_CATEGORIESObjectPage"
+                  }
+                }
+              },
+              "contextPath": "/VH_CATEGORIES",
+              "variantManagement": "Page"
+            }
+          }
+        },
+        "VH_CATEGORIESObjectPage": {
+          "type": "Component",
+          "id": "VH_CATEGORIESObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "navigation": {},
+              "contextPath": "/VH_CATEGORIES"
+            }
+          }
+        },
+        "VH_HALLSObjectPage": {
+          "type": "Component",
+          "id": "VH_HALLSObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "navigation": {},
+              "contextPath": "/VH_HALLS"
             }
           }
         }

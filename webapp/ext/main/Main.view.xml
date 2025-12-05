@@ -2,7 +2,9 @@
         <Panel id="navPanel" headerText="Navigation" class="sapUiMediumMargin" height="auto" expandable="false" width="auto">
             <content>
                 <HBox id="buttonContainer" class="sapUiTinyMargin" justifyContent="Start" alignItems="Center" wrap="Wrap">
-                    <Button id="btnTags" text="Manage Tags" press=".onManageTags" icon="sap-icon://tag" class="sapUiTinyMarginEnd"/>
+                    <Button id="btnCategories" text="Manage Categories" press=".onManageCategories" icon="sap-icon://tag" class="sapUiTinyMarginEnd"/>
+                    <Button id="btnHalls" text="Manage Halls" press=".onManageHalls" icon="sap-icon://employee"/>
+                    <Button id="btnMovies" text="Manage Movies" press=".onManageMovies" icon="sap-icon://tag" class="sapUiTinyMarginEnd"/>
                     <Button id="btnActors" text="Manage Actors" press=".onManageActors" icon="sap-icon://employee"/>
                 </HBox>
             </content>

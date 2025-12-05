@@ -2,10 +2,21 @@ sap.ui.define(
     [
         'sap/fe/core/PageController'
     ],
-    function(PageController) {
+    function (PageController) {
         'use strict';
 
         return PageController.extend('lhindcinema.ext.main.Main', {
+
+            onManageCategories: function () {
+                const routing = this.getExtensionAPI().routing;
+                routing.navigateToRoute("VH_CATEGORIESPage");
+            },
+
+            onManageHalls: function () {
+                const routing = this.getExtensionAPI().routing;
+                routing.navigateToRoute("VH_HALLSPage");
+            }
+
             /**
              * Called when a controller is instantiated and its View controls (if available) are already created.
              * Can be used to modify the View before it is displayed, to bind event handlers and do other one-time initialization.
