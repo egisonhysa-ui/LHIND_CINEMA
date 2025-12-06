@@ -3,9 +3,9 @@
             <content>
                 <HBox id="buttonContainer" class="sapUiTinyMargin" justifyContent="Start" alignItems="Center" wrap="Wrap">
                     <Button id="btnCategories" text="Manage Categories" press=".onManageCategories" icon="sap-icon://tag" class="sapUiTinyMarginEnd"/>
-                    <Button id="btnHalls" text="Manage Halls" press=".onManageHalls" icon="sap-icon://employee"/>
+                    <Button id="btnHalls" text="Manage Halls" press=".onManageHalls" icon="sap-icon://employee" class="sapUiTinyMarginEnd"/>
                     <Button id="btnMovies" text="Manage Movies" press=".onManageMovies" icon="sap-icon://tag" class="sapUiTinyMarginEnd"/>
-                    <Button id="btnActors" text="Manage Actors" press=".onManageActors" icon="sap-icon://employee"/>
+                    <Button id="btnShowtimes" text="Manage Showtimes" press=".onManageShowtimes" icon="sap-icon://employee" class="sapUiTinyMarginEnd"/>
                 </HBox>
             </content>
         </Panel>

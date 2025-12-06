@@ -15,6 +15,16 @@ sap.ui.define(
             onManageHalls: function () {
                 const routing = this.getExtensionAPI().routing;
                 routing.navigateToRoute("VH_HALLSPage");
+            },
+
+            onManageMovies: function () {
+                const routing = this.getExtensionAPI().routing;
+                routing.navigateToRoute("MOVIESPage");
+            },
+
+            onManageShowtimes: function () {
+                // const routing = this.getExtensionAPI().routing;
+                // routing.navigateToRoute("MOVIESPage");
             }
 
             /**

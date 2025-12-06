@@ -111,14 +111,39 @@
           "target": "VH_CATEGORIESPage"
         },
         {
+          "name": "MOVIESPage",
+          "pattern": "MOVIES:?query:",
+          "target": "MOVIESPage"
+        },
+        {
           "name": "VH_CATEGORIESObjectPage",
           "pattern": "VH_CATEGORIES({CategoryID}):?query:",
           "target": "VH_CATEGORIESObjectPage"
         },
         {
           "name": "VH_HALLSObjectPage",
-          "pattern": "VH_HALLS({VH_HALLSKey},IsActiveEntity={IsActiveEntity}):?query:",
+          "pattern": "VH_HALLS({VH_HALLSKey}):?query:",
           "target": "VH_HALLSObjectPage"
+        },
+        {
+          "name": "MOVIESObjectPage",
+          "pattern": "MOVIES({MOVIESKey}):?query:",
+          "target": "MOVIESObjectPage"
+        },
+        {
+          "name": "MOVIES__actorsObjectPage",
+          "pattern": "MOVIES({MOVIESKey})/_actors({_actorsKey}):?query:",
+          "target": "MOVIES__actorsObjectPage"
+        },
+        {
+          "name": "MOVIES__categoryObjectPage",
+          "pattern": "MOVIES({MOVIESKey})/_category({_categoryKey}):?query:",
+          "target": "MOVIES__categoryObjectPage"
+        },
+        {
+          "name": "MOVIES__directorsObjectPage",
+          "pattern": "MOVIES({MOVIESKey})/_directors({_directorsKey}):?query:",
+          "target": "MOVIES__directorsObjectPage"
         }
       ],
       "targets": {
@@ -137,6 +162,11 @@
                 "VH_CATEGORIES": {
                   "detail": {
                     "route": "VH_CATEGORIESPage"
+                  }
+                },
+                "MOVIES": {
+                  "detail": {
+                    "route": "MOVIESPage"
                   }
                 }
               },
@@ -181,6 +211,24 @@
             }
           }
         },
+        "MOVIESPage": {
+          "type": "Component",
+          "id": "MOVIESPage",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "navigation": {
+                "MOVIES": {
+                  "detail": {
+                    "route": "MOVIESObjectPage"
+                  }
+                }
+              },
+              "contextPath": "/MOVIES",
+              "variantManagement": "Page"
+            }
+          }
+        },
         "VH_CATEGORIESObjectPage": {
           "type": "Component",
           "id": "VH_CATEGORIESObjectPage",
@@ -200,6 +248,66 @@
             "settings": {
               "navigation": {},
               "contextPath": "/VH_HALLS"
+            }
+          }
+        },
+        "MOVIESObjectPage": {
+          "type": "Component",
+          "id": "MOVIESObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "navigation": {
+                "_actors": {
+                  "detail": {
+                    "route": "MOVIES__actorsObjectPage"
+                  }
+                },
+                "_category": {
+                  "detail": {
+                    "route": "MOVIES__categoryObjectPage"
+                  }
+                },
+                "_directors": {
+                  "detail": {
+                    "route": "MOVIES__directorsObjectPage"
+                  }
+                }
+              },
+              "contextPath": "/MOVIES"
+            }
+          }
+        },
+        "MOVIES__actorsObjectPage": {
+          "type": "Component",
+          "id": "MOVIES__actorsObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "navigation": {},
+              "contextPath": "/MOVIES/_actors"
+            }
+          }
+        },
+        "MOVIES__categoryObjectPage": {
+          "type": "Component",
+          "id": "MOVIES__categoryObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "navigation": {},
+              "contextPath": "/MOVIES/_category"
+            }
+          }
+        },
+        "MOVIES__directorsObjectPage": {
+          "type": "Component",
+          "id": "MOVIES__directorsObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "navigation": {},
+              "contextPath": "/MOVIES/_directors"
             }
           }
         }
