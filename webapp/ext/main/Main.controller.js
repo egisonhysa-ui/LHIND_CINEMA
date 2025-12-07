@@ -23,8 +23,8 @@ sap.ui.define(
             },
 
             onManageShowtimes: function () {
-                // const routing = this.getExtensionAPI().routing;
-                // routing.navigateToRoute("MOVIESPage");
+                const routing = this.getExtensionAPI().routing;
+                routing.navigateToRoute("MOVIES_SHOWTIMEPage");
             }
 
             /**

@@ -116,6 +116,11 @@
           "target": "MOVIESPage"
         },
         {
+          "name": "MOVIES_SHOWTIMEPage",
+          "pattern": "MOVIES_SHOWTIME:?query:",
+          "target": "MOVIES_SHOWTIMEPage"
+        },
+        {
           "name": "VH_CATEGORIESObjectPage",
           "pattern": "VH_CATEGORIES({CategoryID}):?query:",
           "target": "VH_CATEGORIESObjectPage"
@@ -144,6 +149,11 @@
           "name": "MOVIES__directorsObjectPage",
           "pattern": "MOVIES({MOVIESKey})/_directors({_directorsKey}):?query:",
           "target": "MOVIES__directorsObjectPage"
+        },
+        {
+          "name": "MOVIES_SHOWTIMEObjectPage",
+          "pattern": "MOVIES_SHOWTIME({MOVIES_SHOWTIMEKey}):?query:",
+          "target": "MOVIES_SHOWTIMEObjectPage"
         }
       ],
       "targets": {
@@ -167,6 +177,11 @@
                 "MOVIES": {
                   "detail": {
                     "route": "MOVIESPage"
+                  }
+                },
+                "MOVIES_SHOWTIME": {
+                  "detail": {
+                    "route": "MOVIES_SHOWTIMEPage"
                   }
                 }
               },
@@ -225,6 +240,24 @@
                 }
               },
               "contextPath": "/MOVIES",
+              "variantManagement": "Page"
+            }
+          }
+        },
+        "MOVIES_SHOWTIMEPage": {
+          "type": "Component",
+          "id": "MOVIES_SHOWTIMEPage",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "navigation": {
+                "MOVIES_SHOWTIME": {
+                  "detail": {
+                    "route": "MOVIES_SHOWTIMEObjectPage"
+                  }
+                }
+              },
+              "contextPath": "/MOVIES_SHOWTIME",
               "variantManagement": "Page"
             }
           }
@@ -308,6 +341,17 @@
             "settings": {
               "navigation": {},
               "contextPath": "/MOVIES/_directors"
+            }
+          }
+        },
+        "MOVIES_SHOWTIMEObjectPage": {
+          "type": "Component",
+          "id": "MOVIES_SHOWTIMEObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "navigation": {},
+              "contextPath": "/MOVIES_SHOWTIME"
             }
           }
         }
