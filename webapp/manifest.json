@@ -102,22 +102,22 @@
         },
         {
           "name": "VH_HALLSPage",
-          "pattern": "VH_HALLS:?query:",
+          "pattern": "VH_HALLS :?query:",
           "target": "VH_HALLSPage"
         },
         {
           "name": "VH_CATEGORIESPage",
-          "pattern": "VH_CATEGORIES:?query:",
+          "pattern": "VH_CATEGORIES :?query:",
           "target": "VH_CATEGORIESPage"
         },
         {
           "name": "MOVIESPage",
-          "pattern": "MOVIES:?query:",
+          "pattern": "MOVIES :?query:",
           "target": "MOVIESPage"
         },
         {
           "name": "MOVIES_SHOWTIMEPage",
-          "pattern": "MOVIES_SHOWTIME:?query:",
+          "pattern": "MOVIES_SHOWTIME :?query:",
           "target": "MOVIES_SHOWTIMEPage"
         },
         {
@@ -186,9 +186,30 @@
                 }
               },
               "contextPath": "/ZCDS_EH_MOVIES",
-              "viewName": "lhindcinema.ext.main.Main"
+              "viewName": "lhindcinema.ext.main.Main",
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.LineItem": {
+                  "actions": {
+                    "navigation": {
+                      "VH_HALLS": {
+                        "route": "VH_HALLSPage"
+                      },
+                      "VH_CATEGORIES": {
+                        "route": "VH_CATEGORIESPage"
+                      },
+                      "MOVIES": {
+                        "route": "MOVIESPage"
+                      },
+                      "MOVIES_SHOWTIME": {
+                        "route": "MOVIES_SHOWTIMEPage"
+                      }
+                    }
+                  }
+                }
+              }
             }
-          }
+          },
+          "level": 1
         },
         "VH_HALLSPage": {
           "type": "Component",
@@ -206,7 +227,8 @@
               "contextPath": "/VH_HALLS",
               "variantManagement": "Page"
             }
-          }
+          },
+          "level": 2
         },
         "VH_CATEGORIESPage": {
           "type": "Component",
@@ -224,7 +246,8 @@
               "contextPath": "/VH_CATEGORIES",
               "variantManagement": "Page"
             }
-          }
+          },
+          "level": 2
         },
         "MOVIESPage": {
           "type": "Component",
@@ -242,7 +265,8 @@
               "contextPath": "/MOVIES",
               "variantManagement": "Page"
             }
-          }
+          },
+          "level": 2
         },
         "MOVIES_SHOWTIMEPage": {
           "type": "Component",
@@ -260,7 +284,8 @@
               "contextPath": "/MOVIES_SHOWTIME",
               "variantManagement": "Page"
             }
-          }
+          },
+          "level": 2
         },
         "VH_CATEGORIESObjectPage": {
           "type": "Component",
@@ -271,7 +296,8 @@
               "navigation": {},
               "contextPath": "/VH_CATEGORIES"
             }
-          }
+          },
+          "level": 3
         },
         "VH_HALLSObjectPage": {
           "type": "Component",
@@ -282,7 +308,8 @@
               "navigation": {},
               "contextPath": "/VH_HALLS"
             }
-          }
+          },
+          "level": 3
         },
         "MOVIESObjectPage": {
           "type": "Component",
@@ -309,7 +336,8 @@
               },
               "contextPath": "/MOVIES"
             }
-          }
+          },
+          "level": 3
         },
         "MOVIES__actorsObjectPage": {
           "type": "Component",
@@ -320,7 +348,8 @@
               "navigation": {},
               "contextPath": "/MOVIES/_actors"
             }
-          }
+          },
+          "level": 4
         },
         "MOVIES__categoryObjectPage": {
           "type": "Component",
@@ -331,7 +360,8 @@
               "navigation": {},
               "contextPath": "/MOVIES/_category"
             }
-          }
+          },
+          "level": 4
         },
         "MOVIES__directorsObjectPage": {
           "type": "Component",
@@ -342,7 +372,8 @@
               "navigation": {},
               "contextPath": "/MOVIES/_directors"
             }
-          }
+          },
+          "level": 4
         },
         "MOVIES_SHOWTIMEObjectPage": {
           "type": "Component",
@@ -353,7 +384,8 @@
               "navigation": {},
               "contextPath": "/MOVIES_SHOWTIME"
             }
-          }
+          },
+          "level": 3
         }
       }
     }

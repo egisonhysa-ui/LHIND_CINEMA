@@ -7,7 +7,228 @@
     </edmx:Reference>
     <edmx:DataServices>
         <Schema xmlns="http://docs.oasis-open.org/odata/ns/edm" Namespace="local">
+<Annotations Target="SAP__self.ZCDS_EH_MOVIESType">
+    <Annotation Term="UI.Chart" Qualifier="TicketsChart">
+        <Record Type="UI.ChartDefinitionType">
+            <PropertyValue Property="Description" String="{@i18n>ticketsSoldPerMovie}">
+            </PropertyValue>
+            <PropertyValue Property="Title" String="{@i18n>ticketsSold}"/>
+            <PropertyValue Property="ChartType" EnumMember="UI.ChartType/Column"/>   
+            <PropertyValue Property="Dimensions">
+                <Collection>
+                    <PropertyPath>Movie_id</PropertyPath>
+                </Collection>
+            </PropertyValue>
+            <PropertyValue Property="DimensionAttributes">
+                <Collection>
+                    <Record Type="UI.ChartDimensionAttributeType">
+                        <PropertyValue Property="Dimension" PropertyPath="Movie_id"/>
+                        <PropertyValue Property="Role" EnumMember="UI.ChartDimensionRoleType/Category"/>
+                    </Record>
+                </Collection>
+            </PropertyValue>
+            <PropertyValue Property="Measures">
+                <Collection>
+                    <PropertyPath>TicketsSold</PropertyPath>
+                </Collection>
+            </PropertyValue>
+            <PropertyValue Property="MeasureAttributes">
+                <Collection>
+                    <Record Type="UI.ChartMeasureAttributeType">
+                        <PropertyValue Property="Measure" PropertyPath="TicketsSold"/>
+                        <PropertyValue Property="Role" EnumMember="UI.ChartMeasureRoleType/Axis1"/>
+                        <PropertyValue Property="DataPoint" />
+                    </Record>
+                </Collection>
+            </PropertyValue>
+        </Record>
+    </Annotation>
+</Annotations>
 
+
+<!-- 
+            <Annotations Target="SAP__self.VH_HALLSType">
+                <Annotation Term="UI.LineItem">
+                    <Collection>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="HallID"/>
+                            <PropertyValue Property="Value" Path="HallID"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="HallName"/>
+                            <PropertyValue Property="Value" Path="HallName"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Capacity"/>
+                            <PropertyValue Property="Value" Path="Capacity"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="RowSeats"/>
+                            <PropertyValue Property="Value" Path="RowSeats"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="LocalCreatedBy"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="LocalCreatedAt"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="LocalLastChangedBy"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="LocalLastChangedAt"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="LastChangedAt"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.MOVIESType">
+                <Annotation Term="UI.LineItem">
+                    <Collection>
+                        <Record Type="UI.DataFieldForAction">
+                            <PropertyValue Property="Label" String="Change Status Of Movie"/>
+                            <PropertyValue Property="Action" String="com.sap.gateway.srvd.zui_eh_lhind_cinema.v0001.change_status(com.sap.gateway.srvd.zui_eh_lhind_cinema.v0001.MOVIESType)"/>
+                            <PropertyValue Property="InvocationGrouping" EnumMember="UI.OperationGroupingType/Isolated"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="MovieID"/>
+                            <PropertyValue Property="Value" Path="MovieID"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Title"/>
+                            <PropertyValue Property="Criticality" Path="StatusCriticality"/>
+                            <PropertyValue Property="Value" Path="Title"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Description"/>
+                            <PropertyValue Property="Value" Path="Description"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="DurationMin"/>
+                            <PropertyValue Property="Value" Path="DurationMin"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="ReleaseDate"/>
+                            <PropertyValue Property="Value" Path="ReleaseDate"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="StartDate"/>
+                            <PropertyValue Property="Value" Path="StartDate"/>
+                        </Record>
+                        <Record Type="UI.DataFieldWithUrl">
+                            <PropertyValue Property="Label" String="TrailerUrl"/>
+                            <PropertyValue Property="Value" Path="TrailerUrl"/>
+                            <PropertyValue Property="Url" Path="TrailerUrl"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="PosterAttachment"/>
+                            <PropertyValue Property="Value" Path="PosterAttachment"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="PosterFilename"/>
+                            <PropertyValue Property="Value" Path="PosterFilename"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="PosterMimetype"/>
+                            <PropertyValue Property="Value" Path="PosterMimetype"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="LocalCreatedBy"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="LocalCreatedAt"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="LocalLastChangedBy"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="LocalLastChangedAt"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="LastChangedAt"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="UI.SelectionFields">
+                    <Collection>
+                        <PropertyPath>MovieID</PropertyPath>
+                        <PropertyPath>Title</PropertyPath>
+                        <PropertyPath>Description</PropertyPath>
+                        <PropertyPath>DurationMin</PropertyPath>
+                        <PropertyPath>ReleaseDate</PropertyPath>
+                        <PropertyPath>StartDate</PropertyPath>
+                        <PropertyPath>PosterFilename</PropertyPath>
+                        <PropertyPath>PosterMimetype</PropertyPath>
+                        <PropertyPath>LocalCreatedBy</PropertyPath>
+                        <PropertyPath>LocalCreatedAt</PropertyPath>
+                        <PropertyPath>LocalLastChangedBy</PropertyPath>
+                        <PropertyPath>LocalLastChangedAt</PropertyPath>
+                        <PropertyPath>LastChangedAt</PropertyPath>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="UI.Identification">
+                    <Collection>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="MovieID"/>
+                            <PropertyValue Property="Value" Path="MovieID"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Title"/>
+                            <PropertyValue Property="Value" Path="Title"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Description"/>
+                            <PropertyValue Property="Value" Path="Description"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="DurationMin"/>
+                            <PropertyValue Property="Value" Path="DurationMin"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="ReleaseDate"/>
+                            <PropertyValue Property="Value" Path="ReleaseDate"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="StartDate"/>
+                            <PropertyValue Property="Value" Path="StartDate"/>
+                        </Record>
+                        <Record Type="UI.DataFieldWithUrl">
+                            <PropertyValue Property="Label" String="TrailerUrl"/>
+                            <PropertyValue Property="Value" Path="TrailerUrl"/>
+                            <PropertyValue Property="Url" Path="TrailerUrl"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="PosterAttachment"/>
+                            <PropertyValue Property="Value" Path="PosterAttachment"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="PosterFilename"/>
+                            <PropertyValue Property="Value" Path="PosterFilename"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="PosterMimetype"/>
+                            <PropertyValue Property="Value" Path="PosterMimetype"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="LocalCreatedBy"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="LocalCreatedAt"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="LocalLastChangedBy"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="LocalLastChangedAt"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="LastChangedAt"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+            </Annotations> -->
         </Schema>
     </edmx:DataServices>
 </edmx:Edmx>

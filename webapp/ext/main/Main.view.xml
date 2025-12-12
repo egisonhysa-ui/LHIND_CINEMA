@@ -1,24 +1,22 @@
 <mvc:View xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:macros="sap.fe.macros" xmlns:html="http://www.w3.org/1999/xhtml" controllerName="lhindcinema.ext.main.Main">
-        <Panel id="navPanel" headerText="Menagement Cinema" class="sapUiMediumMargin" height="auto" expandable="false" width="auto">
-            <content>
-                <HBox id="MenagementContainer" class="sapUiTinyMargin" justifyContent="Start" alignItems="Center" wrap="Wrap">
-                <Image id="largeImage" src="/img/lufthansa_cinema.png"
-                    width="100%"
-                    height="100px" 
-                    ></Image>
-                    <Button id="btnCategories" text="Manage Categories" press=".onManageCategories" icon="sap-icon://tag" class="sapUiTinyMarginEnd"/>
-                    <Button id="btnHalls" text="Manage Halls" press=".onManageHalls" icon="sap-icon://map" class="sapUiTinyMarginEnd"/>
-                    <Button id="btnMovies" text="Manage Movies" press=".onManageMovies" icon="sap-icon://video" class="sapUiTinyMarginEnd"/>
-                    <Button id="btnShowtimes" text="Manage Showtimes" press=".onManageShowtimes" icon="sap-icon://date-time" class="sapUiTinyMarginEnd"/>
-                </HBox>
-            </content>
-        </Panel>
-        <macros:Page id="Page" title="Movies Performance">
-        <HBox id="FilterContainer" class="sapUiTinyMargin" justifyContent="Start" alignItems="Center" wrap="Wrap">
-            <macros:FilterBar metaPath="@com.sap.vocabularies.UI.v1.SelectionFields" id="FilterBar" />
-        </HBox>
-        <HBox id="ChartContainer" class="sapUiTinyMargin" justifyContent="Start" alignItems="Center" wrap="Wrap">
-            <macros:Chart id="Chart" metaPath="@com.sap.vocabularies.UI.v1.Chart#chartDefault" contextPath="/ZCDS_EH_MOVIES" filterBar="FilterBar" personalization="Type,Item,Sort" selectionMode="Single" selectionChange="onChartSelect"/>
-        </HBox>
-        </macros:Page>
+    <Panel id="navPanel" headerText="Menagement Cinema" class="sapUiMediumMargin" height="auto" expandable="false" width="auto">
+        <content>
+            <HBox id="MenagementContainer" class="sapUiTinyMargin" justifyContent="Start" alignItems="Center" wrap="Wrap">
+                <Image id="largeImage" src="/img/lufthansa_cinema.png" width="100%" height="100px"/>
+                <Button id="btnCategories" text="Manage Categories" press=".onManageCategories" icon="sap-icon://tag" class="sapUiTinyMarginEnd"/>
+                <Button id="btnHalls" text="Manage Halls" press=".onManageHalls" icon="sap-icon://map" class="sapUiTinyMarginEnd"/>
+                <Button id="btnMovies" text="Manage Movies" press=".onManageMovies" icon="sap-icon://video" class="sapUiTinyMarginEnd"/>
+                <Button id="btnShowtimes" text="Manage Showtimes" press=".onManageShowtimes" icon="sap-icon://date-time" class="sapUiTinyMarginEnd"/>
+            </HBox>
+        </content>
+    </Panel>
+        <Panel id="navPanel2" headerText="Menagement Cinema" class="sapUiMediumMargin" height="auto" expandable="false" width="auto">
+        <content>
+            <HBox id="MenagementContainer2" class="sapUiTinyMargin" justifyContent="Start" alignItems="Center" wrap="Wrap">
+              <macros:Chart id="Chart" metaPath="@com.sap.vocabularies.UI.v1.Chart#TicketsChart" contextPath="/ZCDS_EH_MOVIES" personalization="Type,Item,Sort" selectionMode="Single"/> 
+            </HBox>
+        </content>
+    </Panel>
+     
+    
 </mvc:View>

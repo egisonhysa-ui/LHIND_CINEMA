@@ -101,11 +101,15 @@
                 <Property Name="DraftEntityLastChangeDateTime" Type="Edm.DateTimeOffset" Precision="7"/>
                 <Property Name="HasActiveEntity" Type="Edm.Boolean" Nullable="false"/>
                 <Property Name="IsActiveEntity" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="__CreateByAssociationControl" Type="com.sap.gateway.srvd.zui_eh_lhind_cinema.v0001.VH_HALLSCbAControl"/>
                 <Property Name="__EntityControl" Type="com.sap.gateway.srvd.zui_eh_lhind_cinema.v0001.EntityControl"/>
                 <Property Name="__OperationControl" Type="com.sap.gateway.srvd.zui_eh_lhind_cinema.v0001.VH_HALLSOperationControl"/>
                 <Property Name="SAP__Messages" Type="Collection(com.sap.gateway.srvd.zui_eh_lhind_cinema.v0001.SAP__Message)" Nullable="false"/>
                 <NavigationProperty Name="DraftAdministrativeData" Type="com.sap.gateway.srvd.zui_eh_lhind_cinema.v0001.I_DraftAdministrativeDataType"/>
                 <NavigationProperty Name="SiblingEntity" Type="com.sap.gateway.srvd.zui_eh_lhind_cinema.v0001.VH_HALLSType"/>
+                <NavigationProperty Name="_Seats" Type="Collection(com.sap.gateway.srvd.zui_eh_lhind_cinema.v0001.SEATS_OF_HALLType)" Partner="_Hall">
+                    <OnDelete Action="Cascade"/>
+                </NavigationProperty>
             </EntityType>
             <EntityType Name="MOVIES_SHOWTIMEType">
                 <Key>
@@ -146,12 +150,13 @@
                 <Key>
                     <PropertyRef Name="Showtimeid"/>
                     <PropertyRef Name="MovieId"/>
-                    <PropertyRef Name="HallId"/>
                     <PropertyRef Name="IsActiveEntity"/>
                 </Key>
                 <Property Name="Showtimeid" Type="Edm.Guid" Nullable="false"/>
                 <Property Name="MovieId" Type="Edm.Guid" Nullable="false"/>
-                <Property Name="HallId" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="HallId" Type="Edm.String" Nullable="false" MaxLength="36"/>
+                <Property Name="HelpHallId" Type="Edm.Guid"/>
+                <Property Name="HallName" Type="Edm.String" Nullable="false" MaxLength="30"/>
                 <Property Name="ShowDate" Type="Edm.Date"/>
                 <Property Name="ShowTime" Type="Edm.TimeOfDay" Nullable="false"/>
                 <Property Name="Price" Type="Edm.Decimal" Nullable="false" Precision="10" Scale="variable"/>
@@ -268,6 +273,8 @@
                 <Property Name="StartDate" Type="Edm.Date"/>
                 <Property Name="TrailerUrl" Type="Edm.String" Nullable="false" MaxLength="255"/>
                 <Property Name="Status" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="StatusCriticality" Type="Edm.Byte" Nullable="false"/>
+                <Property Name="SumOfTicket" Type="Edm.Byte" Nullable="false"/>
                 <Property Name="PosterAttachment" Type="Edm.Stream"/>
                 <Property Name="PosterFilename" Type="Edm.String" Nullable="false" MaxLength="128"/>
                 <Property Name="PosterMimetype" Type="Edm.String" Nullable="false" MaxLength="128"/>
@@ -303,7 +310,7 @@
                 </Key>
                 <Property Name="Movie_id" Type="Edm.Guid" Nullable="false"/>
                 <Property Name="Title" Type="Edm.String" Nullable="false" MaxLength="30"/>
-                <Property Name="Sales_rate" Type="Edm.Int32" Nullable="false"/>
+                <Property Name="TicketsSold" Type="Edm.Byte" Nullable="false"/>
             </EntityType>
             <EntityType Name="I_DraftAdministrativeDataType">
                 <Key>
@@ -328,6 +335,33 @@
                 <Property Name="LastChangedByUserDescription" Type="Edm.String" Nullable="false" MaxLength="80"/>
                 <Property Name="InProcessByUserDescription" Type="Edm.String" Nullable="false" MaxLength="80"/>
             </EntityType>
+            <EntityType Name="SEATS_OF_HALLType">
+                <Key>
+                    <PropertyRef Name="SeatId"/>
+                    <PropertyRef Name="HallId"/>
+                    <PropertyRef Name="IsActiveEntity"/>
+                </Key>
+                <Property Name="SeatId" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="HallId" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="ChairNumber" Type="Edm.Int32" Nullable="false"/>
+                <Property Name="LocalCreatedBy" Type="Edm.String" Nullable="false" MaxLength="12"/>
+                <Property Name="LocalCreatedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="LocalLastChangedBy" Type="Edm.String" Nullable="false" MaxLength="12"/>
+                <Property Name="LocalLastChangedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="LastChangedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="HasDraftEntity" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="DraftEntityCreationDateTime" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="DraftEntityLastChangeDateTime" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="HasActiveEntity" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="IsActiveEntity" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="__EntityControl" Type="com.sap.gateway.srvd.zui_eh_lhind_cinema.v0001.EntityControl"/>
+                <Property Name="SAP__Messages" Type="Collection(com.sap.gateway.srvd.zui_eh_lhind_cinema.v0001.SAP__Message)" Nullable="false"/>
+                <NavigationProperty Name="DraftAdministrativeData" Type="com.sap.gateway.srvd.zui_eh_lhind_cinema.v0001.I_DraftAdministrativeDataType"/>
+                <NavigationProperty Name="SiblingEntity" Type="com.sap.gateway.srvd.zui_eh_lhind_cinema.v0001.SEATS_OF_HALLType"/>
+                <NavigationProperty Name="_Hall" Type="com.sap.gateway.srvd.zui_eh_lhind_cinema.v0001.VH_HALLSType" Nullable="false" Partner="_Seats">
+                    <ReferentialConstraint Property="HallId" ReferencedProperty="HallID"/>
+                </NavigationProperty>
+            </EntityType>
             <EntityType Name="VH_CATEGORIESType">
                 <Key>
                     <PropertyRef Name="CategoryID"/>
@@ -351,6 +385,9 @@
                 <NavigationProperty Name="DraftAdministrativeData" Type="com.sap.gateway.srvd.zui_eh_lhind_cinema.v0001.I_DraftAdministrativeDataType"/>
                 <NavigationProperty Name="SiblingEntity" Type="com.sap.gateway.srvd.zui_eh_lhind_cinema.v0001.VH_CATEGORIESType"/>
             </EntityType>
+            <ComplexType Name="VH_HALLSCbAControl">
+                <Property Name="_Seats" Type="Edm.Boolean" Nullable="false"/>
+            </ComplexType>
             <ComplexType Name="MOVIES_SHOWTIMECbAControl">
                 <Property Name="_SHOWTIMES" Type="Edm.Boolean" Nullable="false"/>
             </ComplexType>
@@ -369,6 +406,7 @@
                 <Property Name="Edit" Type="Edm.Boolean" Nullable="false"/>
             </ComplexType>
             <ComplexType Name="MOVIESOperationControl">
+                <Property Name="change_status" Type="Edm.Boolean" Nullable="false"/>
                 <Property Name="Edit" Type="Edm.Boolean" Nullable="false"/>
             </ComplexType>
             <ComplexType Name="VH_CATEGORIESOperationControl">
@@ -412,6 +450,10 @@
             <Action Name="Discard" IsBound="true">
                 <Parameter Name="_it" Type="com.sap.gateway.srvd.zui_eh_lhind_cinema.v0001.VH_CATEGORIESType" Nullable="false"/>
             </Action>
+            <Action Name="change_status" EntitySetPath="_it" IsBound="true">
+                <Parameter Name="_it" Type="com.sap.gateway.srvd.zui_eh_lhind_cinema.v0001.MOVIESType" Nullable="false"/>
+                <ReturnType Type="com.sap.gateway.srvd.zui_eh_lhind_cinema.v0001.MOVIESType" Nullable="false"/>
+            </Action>
             <Action Name="Edit" EntitySetPath="_it" IsBound="true">
                 <Parameter Name="_it" Type="com.sap.gateway.srvd.zui_eh_lhind_cinema.v0001.MOVIES_SHOWTIMEType" Nullable="false"/>
                 <Parameter Name="PreserveChanges" Type="Edm.Boolean" Nullable="false"/>
@@ -425,6 +467,12 @@
             </Action>
             <Action Name="Discard" IsBound="true">
                 <Parameter Name="_it" Type="com.sap.gateway.srvd.zui_eh_lhind_cinema.v0001.MOVIES_SHOWTIMEType" Nullable="false"/>
+            </Action>
+            <Action Name="create_ticket" IsBound="true">
+                <Parameter Name="_it" Type="Collection(com.sap.gateway.srvd.zui_eh_lhind_cinema.v0001.MY_TICKETSType)" Nullable="false"/>
+                <Parameter Name="Showtimeid" Type="Edm.Guid" Nullable="true"/>
+                <Parameter Name="SeatID" Type="Edm.Guid" Nullable="true"/>
+                <Parameter Name="SeatNumber" Type="Edm.Int32" Nullable="false"/>
             </Action>
             <Action Name="Resume" IsBound="true">
                 <Parameter Name="_it" Type="com.sap.gateway.srvd.zui_eh_lhind_cinema.v0001.MY_TICKETSType" Nullable="false"/>
@@ -515,6 +563,11 @@
                     <NavigationPropertyBinding Path="DraftAdministrativeData" Target="I_DraftAdministrativeData"/>
                     <NavigationPropertyBinding Path="SiblingEntity" Target="MY_TICKETS"/>
                 </EntitySet>
+                <EntitySet Name="SEATS_OF_HALL" EntityType="com.sap.gateway.srvd.zui_eh_lhind_cinema.v0001.SEATS_OF_HALLType">
+                    <NavigationPropertyBinding Path="DraftAdministrativeData" Target="I_DraftAdministrativeData"/>
+                    <NavigationPropertyBinding Path="SiblingEntity" Target="SEATS_OF_HALL"/>
+                    <NavigationPropertyBinding Path="_Hall" Target="VH_HALLS"/>
+                </EntitySet>
                 <EntitySet Name="VH_CATEGORIES" EntityType="com.sap.gateway.srvd.zui_eh_lhind_cinema.v0001.VH_CATEGORIESType">
                     <NavigationPropertyBinding Path="DraftAdministrativeData" Target="I_DraftAdministrativeData"/>
                     <NavigationPropertyBinding Path="SiblingEntity" Target="VH_CATEGORIES"/>
@@ -522,18 +575,21 @@
                 <EntitySet Name="VH_HALLS" EntityType="com.sap.gateway.srvd.zui_eh_lhind_cinema.v0001.VH_HALLSType">
                     <NavigationPropertyBinding Path="DraftAdministrativeData" Target="I_DraftAdministrativeData"/>
                     <NavigationPropertyBinding Path="SiblingEntity" Target="VH_HALLS"/>
+                    <NavigationPropertyBinding Path="_Seats" Target="SEATS_OF_HALL"/>
                 </EntitySet>
                 <EntitySet Name="ZCDS_EH_MOVIES" EntityType="com.sap.gateway.srvd.zui_eh_lhind_cinema.v0001.ZCDS_EH_MOVIESType"/>
             </EntityContainer>
             <Annotations Target="SAP__self.MOVIE_CATEGORYType/MovieCategoryID">
                 <Annotation Term="SAP__common.Label" String="MovieCategoryID"/>
                 <Annotation Term="SAP__core.ComputedDefaultValue"/>
+                <Annotation Term="SAP__UI.Hidden"/>
                 <Annotation Term="SAP__common.Heading" String="UUID"/>
                 <Annotation Term="SAP__common.QuickInfo" String="16 Byte UUID in 16 Bytes (Raw Format)"/>
             </Annotations>
             <Annotations Target="SAP__self.MOVIE_CATEGORYType/MovieID">
                 <Annotation Term="SAP__common.Label" String="MovieID"/>
                 <Annotation Term="SAP__core.ComputedDefaultValue"/>
+                <Annotation Term="SAP__UI.Hidden"/>
                 <Annotation Term="SAP__common.Heading" String="UUID"/>
                 <Annotation Term="SAP__common.QuickInfo" String="16 Byte UUID in 16 Bytes (Raw Format)"/>
             </Annotations>
@@ -545,17 +601,18 @@
                         <String>../../../../srvd_f4/sap/zr_ehcategories/0001;ps='srvd-zui_eh_lhind_cinema-0001';va='com.sap.gateway.srvd.zui_eh_lhind_cinema.v0001.et-zc_movie_category.category'/$metadata</String>
                     </Collection>
                 </Annotation>
-                <Annotation Term="SAP__common.ValueListWithFixedValues"/>
             </Annotations>
             <Annotations Target="SAP__self.MOVIE_CATEGORYType/LocalCreatedBy">
                 <Annotation Term="SAP__core.Computed"/>
                 <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__UI.Hidden"/>
                 <Annotation Term="SAP__common.Label" String="Created By"/>
                 <Annotation Term="SAP__common.QuickInfo" String="Created By User"/>
                 <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=ABP_CREATION_USER"/>
             </Annotations>
             <Annotations Target="SAP__self.MOVIE_CATEGORYType/LocalCreatedAt">
                 <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.Hidden"/>
                 <Annotation Term="SAP__common.Label" String="Created On"/>
                 <Annotation Term="SAP__common.QuickInfo" String="Creation Date Time"/>
                 <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=ABP_CREATION_TSTMPL"/>
@@ -563,18 +620,21 @@
             <Annotations Target="SAP__self.MOVIE_CATEGORYType/LocalLastChangedBy">
                 <Annotation Term="SAP__core.Computed"/>
                 <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__UI.Hidden"/>
                 <Annotation Term="SAP__common.Label" String="Changed By"/>
                 <Annotation Term="SAP__common.QuickInfo" String="Local Instance Last Changed By User"/>
                 <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=ABP_LOCINST_LASTCHANGE_USER"/>
             </Annotations>
             <Annotations Target="SAP__self.MOVIE_CATEGORYType/LocalLastChangedAt">
                 <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.Hidden"/>
                 <Annotation Term="SAP__common.Label" String="Changed On"/>
                 <Annotation Term="SAP__common.QuickInfo" String="Local Instance Last Change Date Time"/>
                 <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=ABP_LOCINST_LASTCHANGE_TSTMPL"/>
             </Annotations>
             <Annotations Target="SAP__self.MOVIE_CATEGORYType/LastChangedAt">
                 <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.Hidden"/>
                 <Annotation Term="SAP__common.Label" String="Changed On"/>
                 <Annotation Term="SAP__common.QuickInfo" String="Last Change Date Time"/>
                 <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=ABP_LASTCHANGE_TSTMPL"/>
@@ -797,6 +857,7 @@
             <Annotations Target="SAP__self.VH_HALLSType/HallID">
                 <Annotation Term="SAP__common.Label" String="HallID"/>
                 <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.Hidden"/>
                 <Annotation Term="SAP__common.Heading" String="UUID"/>
                 <Annotation Term="SAP__common.QuickInfo" String="16 Byte UUID in 16 Bytes (Raw Format)"/>
             </Annotations>
@@ -817,6 +878,7 @@
             <Annotations Target="SAP__self.VH_HALLSType/LocalCreatedBy">
                 <Annotation Term="SAP__core.Computed"/>
                 <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__UI.Hidden"/>
                 <Annotation Term="SAP__common.Label" String="Created By"/>
                 <Annotation Term="SAP__common.QuickInfo" String="Created By User"/>
                 <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=ABP_CREATION_USER"/>
@@ -943,7 +1005,6 @@
                 </Annotation>
                 <Annotation Term="SAP__UI.SelectionFields">
                     <Collection>
-                        <PropertyPath>HallID</PropertyPath>
                         <PropertyPath>HallName</PropertyPath>
                         <PropertyPath>Capacity</PropertyPath>
                         <PropertyPath>DisabledAccess</PropertyPath>
@@ -959,6 +1020,7 @@
             </Annotations>
             <Annotations Target="SAP__self.VH_HALLSType/LocalCreatedAt">
                 <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.Hidden"/>
                 <Annotation Term="SAP__common.Label" String="Created On"/>
                 <Annotation Term="SAP__common.QuickInfo" String="Creation Date Time"/>
                 <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=ABP_CREATION_TSTMPL"/>
@@ -966,18 +1028,21 @@
             <Annotations Target="SAP__self.VH_HALLSType/LocalLastChangedBy">
                 <Annotation Term="SAP__core.Computed"/>
                 <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__UI.Hidden"/>
                 <Annotation Term="SAP__common.Label" String="Changed By"/>
                 <Annotation Term="SAP__common.QuickInfo" String="Local Instance Last Changed By User"/>
                 <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=ABP_LOCINST_LASTCHANGE_USER"/>
             </Annotations>
             <Annotations Target="SAP__self.VH_HALLSType/LocalLastChangedAt">
                 <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.Hidden"/>
                 <Annotation Term="SAP__common.Label" String="Changed On"/>
                 <Annotation Term="SAP__common.QuickInfo" String="Local Instance Last Change Date Time"/>
                 <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=ABP_LOCINST_LASTCHANGE_TSTMPL"/>
             </Annotations>
             <Annotations Target="SAP__self.VH_HALLSType/LastChangedAt">
                 <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.Hidden"/>
                 <Annotation Term="SAP__common.Label" String="Changed On"/>
                 <Annotation Term="SAP__common.QuickInfo" String="Last Change Date Time"/>
                 <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=ABP_LASTCHANGE_TSTMPL"/>
@@ -1015,6 +1080,11 @@
                 <Annotation Term="SAP__common.Label" String="Is active"/>
                 <Annotation Term="SAP__common.QuickInfo" String="Draft - Indicator - Is active document"/>
             </Annotations>
+            <Annotations Target="SAP__self.VH_HALLSType/__CreateByAssociationControl">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.HiddenFilter"/>
+                <Annotation Term="SAP__UI.Hidden"/>
+            </Annotations>
             <Annotations Target="SAP__self.VH_HALLSType/__EntityControl">
                 <Annotation Term="SAP__core.Computed"/>
                 <Annotation Term="SAP__UI.HiddenFilter"/>
@@ -1040,6 +1110,14 @@
                                     <PropertyValue Property="DeepUpdateSupport">
                                         <Record>
                                             <PropertyValue Property="Supported" Bool="false"/>
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="NavigationProperty" NavigationPropertyPath="_Seats"/>
+                                    <PropertyValue Property="InsertRestrictions">
+                                        <Record>
+                                            <PropertyValue Property="Insertable" Path="__CreateByAssociationControl/_Seats"/>
                                         </Record>
                                     </PropertyValue>
                                 </Record>
@@ -1078,6 +1156,7 @@
                         </PropertyValue>
                         <PropertyValue Property="NonFilterableProperties">
                             <Collection>
+                                <PropertyPath>__CreateByAssociationControl</PropertyPath>
                                 <PropertyPath>__EntityControl</PropertyPath>
                                 <PropertyPath>__OperationControl</PropertyPath>
                             </Collection>
@@ -1088,6 +1167,7 @@
                     <Record>
                         <PropertyValue Property="NonSortableProperties">
                             <Collection>
+                                <PropertyPath>__CreateByAssociationControl</PropertyPath>
                                 <PropertyPath>__EntityControl</PropertyPath>
                                 <PropertyPath>__OperationControl</PropertyPath>
                             </Collection>
@@ -1102,6 +1182,7 @@
                             <Collection>
                                 <PropertyPath>DraftAdministrativeData</PropertyPath>
                                 <PropertyPath>SiblingEntity</PropertyPath>
+                                <PropertyPath>_Seats</PropertyPath>
                             </Collection>
                         </PropertyValue>
                         <PropertyValue Property="QueryOptions">
@@ -1127,6 +1208,9 @@
                     </Collection>
                 </Annotation>
             </Annotations>
+            <Annotations Target="SAP__self.VH_HALLSType/_Seats">
+                <Annotation Term="SAP__common.Composition"/>
+            </Annotations>
             <Annotations Target="SAP__self.Edit(SAP__self.VH_HALLSType)/PreserveChanges">
                 <Annotation Term="SAP__common.IsUpperCase"/>
                 <Annotation Term="SAP__common.Label" String="TRUE"/>
@@ -1138,6 +1222,7 @@
             <Annotations Target="SAP__self.MOVIES_SHOWTIMEType/MovieID">
                 <Annotation Term="SAP__common.Label" String="MovieID"/>
                 <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.Hidden"/>
                 <Annotation Term="SAP__common.Heading" String="UUID"/>
                 <Annotation Term="SAP__common.QuickInfo" String="16 Byte UUID in 16 Bytes (Raw Format)"/>
             </Annotations>
@@ -1269,9 +1354,10 @@
                             <PropertyValue Property="Label" String="StartDate"/>
                             <PropertyValue Property="Value" Path="StartDate"/>
                         </Record>
-                        <Record Type="SAP__UI.DataField">
+                        <Record Type="SAP__UI.DataFieldWithUrl">
                             <PropertyValue Property="Label" String="TrailerUrl"/>
                             <PropertyValue Property="Value" Path="TrailerUrl"/>
+                            <PropertyValue Property="Url" Path="TrailerUrl"/>
                         </Record>
                         <Record Type="SAP__UI.DataField">
                             <PropertyValue Property="Label" String="Status"/>
@@ -1332,9 +1418,10 @@
                             <PropertyValue Property="Label" String="StartDate"/>
                             <PropertyValue Property="Value" Path="StartDate"/>
                         </Record>
-                        <Record Type="SAP__UI.DataField">
+                        <Record Type="SAP__UI.DataFieldWithUrl">
                             <PropertyValue Property="Label" String="TrailerUrl"/>
                             <PropertyValue Property="Value" Path="TrailerUrl"/>
+                            <PropertyValue Property="Url" Path="TrailerUrl"/>
                         </Record>
                         <Record Type="SAP__UI.DataField">
                             <PropertyValue Property="Label" String="Status"/>
@@ -1573,20 +1660,35 @@
             <Annotations Target="SAP__self.ALL_SHOWTIMESType/Showtimeid">
                 <Annotation Term="SAP__common.Label" String="Showtimeid"/>
                 <Annotation Term="SAP__core.ComputedDefaultValue"/>
+                <Annotation Term="SAP__UI.Hidden"/>
                 <Annotation Term="SAP__common.Heading" String="UUID"/>
                 <Annotation Term="SAP__common.QuickInfo" String="16 Byte UUID in 16 Bytes (Raw Format)"/>
             </Annotations>
             <Annotations Target="SAP__self.ALL_SHOWTIMESType/MovieId">
                 <Annotation Term="SAP__common.Label" String="MovieID"/>
                 <Annotation Term="SAP__core.ComputedDefaultValue"/>
+                <Annotation Term="SAP__UI.Hidden"/>
                 <Annotation Term="SAP__common.Heading" String="UUID"/>
                 <Annotation Term="SAP__common.QuickInfo" String="16 Byte UUID in 16 Bytes (Raw Format)"/>
             </Annotations>
             <Annotations Target="SAP__self.ALL_SHOWTIMESType/HallId">
                 <Annotation Term="SAP__common.Label" String="HallId"/>
-                <Annotation Term="SAP__core.ComputedDefaultValue"/>
+                <Annotation Term="SAP__UI.Hidden"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ALL_SHOWTIMESType/HelpHallId">
+                <Annotation Term="SAP__common.Label" String="HelpHallId"/>
+                <Annotation Term="SAP__UI.Hidden"/>
                 <Annotation Term="SAP__common.Heading" String="UUID"/>
                 <Annotation Term="SAP__common.QuickInfo" String="16 Byte UUID in 16 Bytes (Raw Format)"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ALL_SHOWTIMESType/HallName">
+                <Annotation Term="SAP__common.Label" String="HallName"/>
+                <Annotation Term="SAP__common.ValueListForValidation" String=""/>
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Collection>
+                        <String>../../../../srvd_f4/sap/zr_ehhalls/0001;ps='srvd-zui_eh_lhind_cinema-0001';va='com.sap.gateway.srvd.zui_eh_lhind_cinema.v0001.et-zc_ehshowtimes.hallname'/$metadata</String>
+                    </Collection>
+                </Annotation>
             </Annotations>
             <Annotations Target="SAP__self.ALL_SHOWTIMESType/ShowDate">
                 <Annotation Term="SAP__common.Label" String="ShowDate"/>
@@ -1601,16 +1703,19 @@
             <Annotations Target="SAP__self.ALL_SHOWTIMESType/Currency">
                 <Annotation Term="SAP__common.IsCurrency"/>
                 <Annotation Term="SAP__common.Label" String="Currency"/>
+                <Annotation Term="SAP__UI.Hidden"/>
             </Annotations>
             <Annotations Target="SAP__self.ALL_SHOWTIMESType/LocalCreatedBy">
                 <Annotation Term="SAP__core.Computed"/>
                 <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__UI.Hidden"/>
                 <Annotation Term="SAP__common.Label" String="Created By"/>
                 <Annotation Term="SAP__common.QuickInfo" String="Created By User"/>
                 <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=ABP_CREATION_USER"/>
             </Annotations>
             <Annotations Target="SAP__self.ALL_SHOWTIMESType/LocalCreatedAt">
                 <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.Hidden"/>
                 <Annotation Term="SAP__common.Label" String="Created On"/>
                 <Annotation Term="SAP__common.QuickInfo" String="Creation Date Time"/>
                 <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=ABP_CREATION_TSTMPL"/>
@@ -1618,18 +1723,21 @@
             <Annotations Target="SAP__self.ALL_SHOWTIMESType/LocalLastChangedBy">
                 <Annotation Term="SAP__core.Computed"/>
                 <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__UI.Hidden"/>
                 <Annotation Term="SAP__common.Label" String="Changed By"/>
                 <Annotation Term="SAP__common.QuickInfo" String="Local Instance Last Changed By User"/>
                 <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=ABP_LOCINST_LASTCHANGE_USER"/>
             </Annotations>
             <Annotations Target="SAP__self.ALL_SHOWTIMESType/LocalLastChangedAt">
                 <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.Hidden"/>
                 <Annotation Term="SAP__common.Label" String="Changed On"/>
                 <Annotation Term="SAP__common.QuickInfo" String="Local Instance Last Change Date Time"/>
                 <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=ABP_LOCINST_LASTCHANGE_TSTMPL"/>
             </Annotations>
             <Annotations Target="SAP__self.ALL_SHOWTIMESType/LastChangedAt">
                 <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.Hidden"/>
                 <Annotation Term="SAP__common.Label" String="Changed On"/>
                 <Annotation Term="SAP__common.QuickInfo" String="Last Change Date Time"/>
                 <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=ABP_LASTCHANGE_TSTMPL"/>
@@ -1795,6 +1903,14 @@
                             <PropertyValue Property="Value" Path="HallId"/>
                         </Record>
                         <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="HelpHallId"/>
+                            <PropertyValue Property="Value" Path="HelpHallId"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="HallName"/>
+                            <PropertyValue Property="Value" Path="HallName"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
                             <PropertyValue Property="Label" String="ShowDate"/>
                             <PropertyValue Property="Value" Path="ShowDate"/>
                         </Record>
@@ -1840,6 +1956,14 @@
                         <Record Type="SAP__UI.DataField">
                             <PropertyValue Property="Label" String="HallId"/>
                             <PropertyValue Property="Value" Path="HallId"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="HelpHallId"/>
+                            <PropertyValue Property="Value" Path="HelpHallId"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="HallName"/>
+                            <PropertyValue Property="Value" Path="HallName"/>
                         </Record>
                         <Record Type="SAP__UI.DataField">
                             <PropertyValue Property="Label" String="ShowDate"/>
@@ -1942,12 +2066,14 @@
             <Annotations Target="SAP__self.MOVIE_DIRECTORSType/Moviedirectorid">
                 <Annotation Term="SAP__common.Label" String="Moviedirectorid"/>
                 <Annotation Term="SAP__core.ComputedDefaultValue"/>
+                <Annotation Term="SAP__UI.Hidden"/>
                 <Annotation Term="SAP__common.Heading" String="UUID"/>
                 <Annotation Term="SAP__common.QuickInfo" String="16 Byte UUID in 16 Bytes (Raw Format)"/>
             </Annotations>
             <Annotations Target="SAP__self.MOVIE_DIRECTORSType/MovieId">
                 <Annotation Term="SAP__common.Label" String="MovieID"/>
                 <Annotation Term="SAP__core.ComputedDefaultValue"/>
+                <Annotation Term="SAP__UI.Hidden"/>
                 <Annotation Term="SAP__common.Heading" String="UUID"/>
                 <Annotation Term="SAP__common.QuickInfo" String="16 Byte UUID in 16 Bytes (Raw Format)"/>
             </Annotations>
@@ -1957,12 +2083,14 @@
             <Annotations Target="SAP__self.MOVIE_DIRECTORSType/LocalCreatedBy">
                 <Annotation Term="SAP__core.Computed"/>
                 <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__UI.Hidden"/>
                 <Annotation Term="SAP__common.Label" String="Created By"/>
                 <Annotation Term="SAP__common.QuickInfo" String="Created By User"/>
                 <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=ABP_CREATION_USER"/>
             </Annotations>
             <Annotations Target="SAP__self.MOVIE_DIRECTORSType/LocalCreatedAt">
                 <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.Hidden"/>
                 <Annotation Term="SAP__common.Label" String="Created On"/>
                 <Annotation Term="SAP__common.QuickInfo" String="Creation Date Time"/>
                 <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=ABP_CREATION_TSTMPL"/>
@@ -1970,18 +2098,21 @@
             <Annotations Target="SAP__self.MOVIE_DIRECTORSType/LocalLastChangedBy">
                 <Annotation Term="SAP__core.Computed"/>
                 <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__UI.Hidden"/>
                 <Annotation Term="SAP__common.Label" String="Changed By"/>
                 <Annotation Term="SAP__common.QuickInfo" String="Local Instance Last Changed By User"/>
                 <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=ABP_LOCINST_LASTCHANGE_USER"/>
             </Annotations>
             <Annotations Target="SAP__self.MOVIE_DIRECTORSType/LocalLastChangedAt">
                 <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.Hidden"/>
                 <Annotation Term="SAP__common.Label" String="Changed On"/>
                 <Annotation Term="SAP__common.QuickInfo" String="Local Instance Last Change Date Time"/>
                 <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=ABP_LOCINST_LASTCHANGE_TSTMPL"/>
             </Annotations>
             <Annotations Target="SAP__self.MOVIE_DIRECTORSType/LastChangedAt">
                 <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.Hidden"/>
                 <Annotation Term="SAP__common.Label" String="Changed On"/>
                 <Annotation Term="SAP__common.QuickInfo" String="Last Change Date Time"/>
                 <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=ABP_LASTCHANGE_TSTMPL"/>
@@ -2204,12 +2335,14 @@
             <Annotations Target="SAP__self.MOVIE_ACTORSType/Movieactorid">
                 <Annotation Term="SAP__common.Label" String="Movieactorid"/>
                 <Annotation Term="SAP__core.ComputedDefaultValue"/>
+                <Annotation Term="SAP__UI.Hidden"/>
                 <Annotation Term="SAP__common.Heading" String="UUID"/>
                 <Annotation Term="SAP__common.QuickInfo" String="16 Byte UUID in 16 Bytes (Raw Format)"/>
             </Annotations>
             <Annotations Target="SAP__self.MOVIE_ACTORSType/MovieId">
                 <Annotation Term="SAP__common.Label" String="MovieID"/>
                 <Annotation Term="SAP__core.ComputedDefaultValue"/>
+                <Annotation Term="SAP__UI.Hidden"/>
                 <Annotation Term="SAP__common.Heading" String="UUID"/>
                 <Annotation Term="SAP__common.QuickInfo" String="16 Byte UUID in 16 Bytes (Raw Format)"/>
             </Annotations>
@@ -2219,12 +2352,14 @@
             <Annotations Target="SAP__self.MOVIE_ACTORSType/LocalCreatedBy">
                 <Annotation Term="SAP__core.Computed"/>
                 <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__UI.Hidden"/>
                 <Annotation Term="SAP__common.Label" String="Created By"/>
                 <Annotation Term="SAP__common.QuickInfo" String="Created By User"/>
                 <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=ABP_CREATION_USER"/>
             </Annotations>
             <Annotations Target="SAP__self.MOVIE_ACTORSType/LocalCreatedAt">
                 <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.Hidden"/>
                 <Annotation Term="SAP__common.Label" String="Created On"/>
                 <Annotation Term="SAP__common.QuickInfo" String="Creation Date Time"/>
                 <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=ABP_CREATION_TSTMPL"/>
@@ -2232,18 +2367,21 @@
             <Annotations Target="SAP__self.MOVIE_ACTORSType/LocalLastChangedBy">
                 <Annotation Term="SAP__core.Computed"/>
                 <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__UI.Hidden"/>
                 <Annotation Term="SAP__common.Label" String="Changed By"/>
                 <Annotation Term="SAP__common.QuickInfo" String="Local Instance Last Changed By User"/>
                 <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=ABP_LOCINST_LASTCHANGE_USER"/>
             </Annotations>
             <Annotations Target="SAP__self.MOVIE_ACTORSType/LocalLastChangedAt">
                 <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.Hidden"/>
                 <Annotation Term="SAP__common.Label" String="Changed On"/>
                 <Annotation Term="SAP__common.QuickInfo" String="Local Instance Last Change Date Time"/>
                 <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=ABP_LOCINST_LASTCHANGE_TSTMPL"/>
             </Annotations>
             <Annotations Target="SAP__self.MOVIE_ACTORSType/LastChangedAt">
                 <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.Hidden"/>
                 <Annotation Term="SAP__common.Label" String="Changed On"/>
                 <Annotation Term="SAP__common.QuickInfo" String="Last Change Date Time"/>
                 <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=ABP_LASTCHANGE_TSTMPL"/>
@@ -2471,13 +2609,13 @@
             </Annotations>
             <Annotations Target="SAP__self.MY_TICKETSType/Showtimeid">
                 <Annotation Term="SAP__common.Label" String="Showtimeid"/>
-                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__core.ComputedDefaultValue"/>
                 <Annotation Term="SAP__common.Heading" String="UUID"/>
                 <Annotation Term="SAP__common.QuickInfo" String="16 Byte UUID in 16 Bytes (Raw Format)"/>
             </Annotations>
             <Annotations Target="SAP__self.MY_TICKETSType/SeatID">
                 <Annotation Term="SAP__common.Label" String="SeatID"/>
-                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__core.ComputedDefaultValue"/>
                 <Annotation Term="SAP__common.Heading" String="UUID"/>
                 <Annotation Term="SAP__common.QuickInfo" String="16 Byte UUID in 16 Bytes (Raw Format)"/>
             </Annotations>
@@ -2799,6 +2937,7 @@
             <Annotations Target="SAP__self.MOVIESType/MovieID">
                 <Annotation Term="SAP__common.Label" String="MovieID"/>
                 <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.Hidden"/>
                 <Annotation Term="SAP__common.Heading" String="UUID"/>
                 <Annotation Term="SAP__common.QuickInfo" String="16 Byte UUID in 16 Bytes (Raw Format)"/>
             </Annotations>
@@ -2825,6 +2964,18 @@
                 <Annotation Term="SAP__common.Heading" String="Truth Value"/>
                 <Annotation Term="SAP__common.QuickInfo" String="Truth Value: True/False"/>
             </Annotations>
+            <Annotations Target="SAP__self.MOVIESType/StatusCriticality">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.Hidden"/>
+                <Annotation Term="SAP__common.Label" String="INT1"/>
+                <Annotation Term="SAP__common.QuickInfo" String="1 Byte Unsigned Integer"/>
+            </Annotations>
+            <Annotations Target="SAP__self.MOVIESType/SumOfTicket">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.Hidden"/>
+                <Annotation Term="SAP__common.Label" String="INT1"/>
+                <Annotation Term="SAP__common.QuickInfo" String="1 Byte Unsigned Integer"/>
+            </Annotations>
             <Annotations Target="SAP__self.MOVIESType/PosterAttachment">
                 <Annotation Term="SAP__core.ContentDisposition">
                     <Record>
@@ -2839,6 +2990,7 @@
                     </Collection>
                 </Annotation>
                 <Annotation Term="SAP__common.Label" String="PosterAttachment"/>
+                <Annotation Term="SAP__UI.IsImageURL"/>
             </Annotations>
             <Annotations Target="SAP__self.MOVIESType/PosterFilename">
                 <Annotation Term="SAP__common.Label" String="PosterFilename"/>
@@ -2940,9 +3092,10 @@
                             <PropertyValue Property="Label" String="StartDate"/>
                             <PropertyValue Property="Value" Path="StartDate"/>
                         </Record>
-                        <Record Type="SAP__UI.DataField">
+                        <Record Type="SAP__UI.DataFieldWithUrl">
                             <PropertyValue Property="Label" String="TrailerUrl"/>
                             <PropertyValue Property="Value" Path="TrailerUrl"/>
+                            <PropertyValue Property="Url" Path="TrailerUrl"/>
                         </Record>
                         <Record Type="SAP__UI.DataField">
                             <PropertyValue Property="Label" String="Status"/>
@@ -2979,12 +3132,18 @@
                 </Annotation>
                 <Annotation Term="SAP__UI.LineItem">
                     <Collection>
+                        <Record Type="SAP__UI.DataFieldForAction">
+                            <PropertyValue Property="Label" String="Change Status Of Movie"/>
+                            <PropertyValue Property="Action" String="com.sap.gateway.srvd.zui_eh_lhind_cinema.v0001.change_status(com.sap.gateway.srvd.zui_eh_lhind_cinema.v0001.MOVIESType)"/>
+                            <PropertyValue Property="InvocationGrouping" EnumMember="SAP__UI.OperationGroupingType/Isolated"/>
+                        </Record>
                         <Record Type="SAP__UI.DataField">
                             <PropertyValue Property="Label" String="MovieID"/>
                             <PropertyValue Property="Value" Path="MovieID"/>
                         </Record>
                         <Record Type="SAP__UI.DataField">
                             <PropertyValue Property="Label" String="Title"/>
+                            <PropertyValue Property="Criticality" Path="StatusCriticality"/>
                             <PropertyValue Property="Value" Path="Title"/>
                         </Record>
                         <Record Type="SAP__UI.DataField">
@@ -3003,9 +3162,10 @@
                             <PropertyValue Property="Label" String="StartDate"/>
                             <PropertyValue Property="Value" Path="StartDate"/>
                         </Record>
-                        <Record Type="SAP__UI.DataField">
+                        <Record Type="SAP__UI.DataFieldWithUrl">
                             <PropertyValue Property="Label" String="TrailerUrl"/>
                             <PropertyValue Property="Value" Path="TrailerUrl"/>
+                            <PropertyValue Property="Url" Path="TrailerUrl"/>
                         </Record>
                         <Record Type="SAP__UI.DataField">
                             <PropertyValue Property="Label" String="Status"/>
@@ -3048,7 +3208,6 @@
                         <PropertyPath>DurationMin</PropertyPath>
                         <PropertyPath>ReleaseDate</PropertyPath>
                         <PropertyPath>StartDate</PropertyPath>
-                        <PropertyPath>TrailerUrl</PropertyPath>
                         <PropertyPath>Status</PropertyPath>
                         <PropertyPath>PosterFilename</PropertyPath>
                         <PropertyPath>PosterMimetype</PropertyPath>
@@ -3200,6 +3359,15 @@
                 </Annotation>
                 <Annotation Term="SAP__capabilities.FilterRestrictions">
                     <Record>
+                        <PropertyValue Property="NonFilterableProperties">
+                            <Collection>
+                                <PropertyPath>StatusCriticality</PropertyPath>
+                                <PropertyPath>SumOfTicket</PropertyPath>
+                                <PropertyPath>__CreateByAssociationControl</PropertyPath>
+                                <PropertyPath>__EntityControl</PropertyPath>
+                                <PropertyPath>__OperationControl</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
                         <PropertyValue Property="Filterable" Bool="true"/>
                         <PropertyValue Property="FilterExpressionRestrictions">
                             <Collection>
@@ -3213,19 +3381,14 @@
                                 </Record>
                             </Collection>
                         </PropertyValue>
-                        <PropertyValue Property="NonFilterableProperties">
-                            <Collection>
-                                <PropertyPath>__CreateByAssociationControl</PropertyPath>
-                                <PropertyPath>__EntityControl</PropertyPath>
-                                <PropertyPath>__OperationControl</PropertyPath>
-                            </Collection>
-                        </PropertyValue>
                     </Record>
                 </Annotation>
                 <Annotation Term="SAP__capabilities.SortRestrictions">
                     <Record>
                         <PropertyValue Property="NonSortableProperties">
                             <Collection>
+                                <PropertyPath>StatusCriticality</PropertyPath>
+                                <PropertyPath>SumOfTicket</PropertyPath>
                                 <PropertyPath>__CreateByAssociationControl</PropertyPath>
                                 <PropertyPath>__EntityControl</PropertyPath>
                                 <PropertyPath>__OperationControl</PropertyPath>
@@ -3278,6 +3441,9 @@
             <Annotations Target="SAP__self.MOVIESType/_directors">
                 <Annotation Term="SAP__common.Composition"/>
             </Annotations>
+            <Annotations Target="SAP__self.change_status(SAP__self.MOVIESType)">
+                <Annotation Term="SAP__core.OperationAvailable" Path="_it/__OperationControl/change_status"/>
+            </Annotations>
             <Annotations Target="SAP__self.Edit(SAP__self.MOVIESType)/PreserveChanges">
                 <Annotation Term="SAP__common.IsUpperCase"/>
                 <Annotation Term="SAP__common.Label" String="TRUE"/>
@@ -3287,7 +3453,7 @@
                 <Annotation Term="SAP__core.OperationAvailable" Path="_it/__OperationControl/Edit"/>
             </Annotations>
             <Annotations Target="SAP__self.ZCDS_EH_MOVIESType">
-                <Annotation Term="SAP__common.Label" String="CDS For Chart Of Movies"/>
+                <Annotation Term="SAP__common.Label" String="Chart of Movies"/>
                 <Annotation Term="SAP__aggregation.ApplySupported">
                     <Record>
                         <PropertyValue Property="Transformations">
@@ -3298,36 +3464,14 @@
                     </Record>
                 </Annotation>
                 <Annotation Term="SAP__UI.Chart" Qualifier="chartDefault">
-                    <Record Type="SAP__UI.ChartDefinitionType">
-                        <PropertyValue Property="Description" String="Sales Of Movies"/>
-                        <PropertyValue Property="ChartType" EnumMember="SAP__UI.ChartType/Column"/>
-                        <PropertyValue Property="Dimensions">
-                            <Collection>
-                                <PropertyPath>Title</PropertyPath>
-                            </Collection>
-                        </PropertyValue>
-                        <PropertyValue Property="DimensionAttributes">
-                            <Collection>
-                                <Record Type="SAP__UI.ChartDimensionAttributeType">
-                                    <PropertyValue Property="Dimension" PropertyPath="Title"/>
-                                    <PropertyValue Property="Role" EnumMember="SAP__UI.ChartDimensionRoleType/Series"/>
-                                </Record>
-                            </Collection>
-                        </PropertyValue>
-                        <PropertyValue Property="Measures">
-                            <Collection>
-                                <PropertyPath>Sales_rate</PropertyPath>
-                            </Collection>
-                        </PropertyValue>
-                        <PropertyValue Property="MeasureAttributes">
-                            <Collection>
-                                <Record Type="SAP__UI.ChartMeasureAttributeType">
-                                    <PropertyValue Property="Measure" PropertyPath="Sales_rate"/>
-                                    <PropertyValue Property="Role" EnumMember="SAP__UI.ChartMeasureRoleType/Axis1"/>
-                                </Record>
-                            </Collection>
-                        </PropertyValue>
-                    </Record>
+                    <Annotation Term="SAP__core.Messages">
+                        <Collection>
+                            <Record>
+                                <PropertyValue Property="message" String="Property 'Sales_rate' of annotation 'UI.CHART$1$.MEASURES$1$' in proj./view 'ZCDS_EH_MOVIES' not found"/>
+                                <PropertyValue Property="severity" String="error"/>
+                            </Record>
+                        </Collection>
+                    </Annotation>
                 </Annotation>
                 <Annotation Term="SAP__UI.LineItem">
                     <Collection>
@@ -3336,9 +3480,6 @@
                         </Record>
                         <Record Type="SAP__UI.DataField">
                             <PropertyValue Property="Value" Path="Title"/>
-                        </Record>
-                        <Record Type="SAP__UI.DataField">
-                            <PropertyValue Property="Value" Path="Sales_rate"/>
                         </Record>
                     </Collection>
                 </Annotation>
@@ -3355,10 +3496,9 @@
                     <Collection>
                         <PropertyPath>Movie_id</PropertyPath>
                         <PropertyPath>Title</PropertyPath>
-                        <PropertyPath>Sales_rate</PropertyPath>
                     </Collection>
                 </Annotation>
-                <Annotation Term="SAP__aggregation.CustomAggregate" Qualifier="Sales_rate" String="Edm.Int32"/>
+                <Annotation Term="SAP__aggregation.CustomAggregate" Qualifier="TicketsSold" String="Edm.Byte"/>
             </Annotations>
             <Annotations Target="SAP__self.Container/ZCDS_EH_MOVIES">
                 <Annotation Term="SAP__capabilities.SearchRestrictions">
@@ -3477,9 +3617,200 @@
                     </Record>
                 </Annotation>
             </Annotations>
+            <Annotations Target="SAP__self.SEATS_OF_HALLType/SeatId">
+                <Annotation Term="SAP__core.ComputedDefaultValue"/>
+                <Annotation Term="SAP__common.Label" String="UUID"/>
+                <Annotation Term="SAP__common.QuickInfo" String="16 Byte UUID in 16 Bytes (Raw Format)"/>
+            </Annotations>
+            <Annotations Target="SAP__self.SEATS_OF_HALLType/HallId">
+                <Annotation Term="SAP__core.ComputedDefaultValue"/>
+                <Annotation Term="SAP__common.Label" String="UUID"/>
+                <Annotation Term="SAP__common.QuickInfo" String="16 Byte UUID in 16 Bytes (Raw Format)"/>
+            </Annotations>
+            <Annotations Target="SAP__self.SEATS_OF_HALLType/LocalCreatedBy">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Created By"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Created By User"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=ABP_CREATION_USER"/>
+            </Annotations>
+            <Annotations Target="SAP__self.SEATS_OF_HALLType/LocalCreatedAt">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.Label" String="Created On"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Creation Date Time"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=ABP_CREATION_TSTMPL"/>
+            </Annotations>
+            <Annotations Target="SAP__self.SEATS_OF_HALLType/LocalLastChangedBy">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Changed By"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Local Instance Last Changed By User"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=ABP_LOCINST_LASTCHANGE_USER"/>
+            </Annotations>
+            <Annotations Target="SAP__self.SEATS_OF_HALLType/LocalLastChangedAt">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.Label" String="Changed On"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Local Instance Last Change Date Time"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=ABP_LOCINST_LASTCHANGE_TSTMPL"/>
+            </Annotations>
+            <Annotations Target="SAP__self.SEATS_OF_HALLType/LastChangedAt">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.Label" String="Changed On"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Last Change Date Time"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=ABP_LASTCHANGE_TSTMPL"/>
+            </Annotations>
+            <Annotations Target="SAP__self.SEATS_OF_HALLType/HasDraftEntity">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.HiddenFilter"/>
+                <Annotation Term="SAP__UI.Hidden"/>
+                <Annotation Term="SAP__common.Label" String="Has Draft"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Draft - Indicator - Has draft document"/>
+            </Annotations>
+            <Annotations Target="SAP__self.SEATS_OF_HALLType/DraftEntityCreationDateTime">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.HiddenFilter"/>
+                <Annotation Term="SAP__UI.Hidden"/>
+                <Annotation Term="SAP__common.Label" String="Draft Created On"/>
+            </Annotations>
+            <Annotations Target="SAP__self.SEATS_OF_HALLType/DraftEntityLastChangeDateTime">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.HiddenFilter"/>
+                <Annotation Term="SAP__UI.Hidden"/>
+                <Annotation Term="SAP__common.Label" String="Draft Last Changed On"/>
+            </Annotations>
+            <Annotations Target="SAP__self.SEATS_OF_HALLType/HasActiveEntity">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.HiddenFilter"/>
+                <Annotation Term="SAP__UI.Hidden"/>
+                <Annotation Term="SAP__common.Label" String="Has active"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Draft - Indicator - Has active document"/>
+            </Annotations>
+            <Annotations Target="SAP__self.SEATS_OF_HALLType/IsActiveEntity">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.HiddenFilter"/>
+                <Annotation Term="SAP__UI.Hidden"/>
+                <Annotation Term="SAP__common.Label" String="Is active"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Draft - Indicator - Is active document"/>
+            </Annotations>
+            <Annotations Target="SAP__self.SEATS_OF_HALLType/__EntityControl">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.HiddenFilter"/>
+                <Annotation Term="SAP__UI.Hidden"/>
+            </Annotations>
+            <Annotations Target="SAP__self.Container/SEATS_OF_HALL">
+                <Annotation Term="SAP__capabilities.NavigationRestrictions">
+                    <Record>
+                        <PropertyValue Property="RestrictedProperties">
+                            <Collection>
+                                <Record>
+                                    <PropertyValue Property="NavigationProperty" NavigationPropertyPath="SiblingEntity"/>
+                                    <PropertyValue Property="DeepUpdateSupport">
+                                        <Record>
+                                            <PropertyValue Property="Supported" Bool="false"/>
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="NavigationProperty" NavigationPropertyPath="_Hall"/>
+                                    <PropertyValue Property="InsertRestrictions">
+                                        <Record>
+                                            <PropertyValue Property="Insertable" Bool="false"/>
+                                        </Record>
+                                    </PropertyValue>
+                                    <PropertyValue Property="DeepUpdateSupport">
+                                        <Record>
+                                            <PropertyValue Property="Supported" Bool="false"/>
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__common.DraftNode"/>
+                <Annotation Term="SAP__common.DraftActivationVia">
+                    <Collection>
+                        <String>SAP__self.Container/VH_HALLS</String>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.FilterRestrictions">
+                    <Record>
+                        <PropertyValue Property="Filterable" Bool="true"/>
+                        <PropertyValue Property="FilterExpressionRestrictions">
+                            <Collection>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="DraftEntityCreationDateTime"/>
+                                    <PropertyValue Property="AllowedExpressions" String="SingleRange"/>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="DraftEntityLastChangeDateTime"/>
+                                    <PropertyValue Property="AllowedExpressions" String="SingleRange"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                        <PropertyValue Property="NonFilterableProperties">
+                            <Collection>
+                                <PropertyPath>__EntityControl</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.SortRestrictions">
+                    <Record>
+                        <PropertyValue Property="NonSortableProperties">
+                            <Collection>
+                                <PropertyPath>__EntityControl</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="DeltaUpdateSupported" Bool="true"/>
+                        <PropertyValue Property="Updatable" Path="__EntityControl/Updatable"/>
+                        <PropertyValue Property="NonUpdatableNavigationProperties">
+                            <Collection>
+                                <PropertyPath>DraftAdministrativeData</PropertyPath>
+                                <PropertyPath>SiblingEntity</PropertyPath>
+                                <PropertyPath>_Hall</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeepUpdateSupport">
+                    <Record>
+                        <PropertyValue Property="ContentIDSupported" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Path="__EntityControl/Deletable"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.SEATS_OF_HALLType">
+                <Annotation Term="SAP__common.Label" String="Projection View Of ZR_EHHALLSEATS"/>
+                <Annotation Term="SAP__common.Messages" Path="SAP__Messages"/>
+            </Annotations>
             <Annotations Target="SAP__self.VH_CATEGORIESType/CategoryID">
                 <Annotation Term="SAP__common.Label" String="CategoryID"/>
                 <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.Hidden"/>
                 <Annotation Term="SAP__common.Heading" String="UUID"/>
                 <Annotation Term="SAP__common.QuickInfo" String="16 Byte UUID in 16 Bytes (Raw Format)"/>
             </Annotations>
@@ -3489,6 +3820,7 @@
             <Annotations Target="SAP__self.VH_CATEGORIESType/LocalCreatedBy">
                 <Annotation Term="SAP__core.Computed"/>
                 <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__UI.Hidden"/>
                 <Annotation Term="SAP__common.Label" String="Created By"/>
                 <Annotation Term="SAP__common.QuickInfo" String="Created By User"/>
                 <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=ABP_CREATION_USER"/>
@@ -3604,6 +3936,7 @@
             </Annotations>
             <Annotations Target="SAP__self.VH_CATEGORIESType/LocalCreatedAt">
                 <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.Hidden"/>
                 <Annotation Term="SAP__common.Label" String="Created On"/>
                 <Annotation Term="SAP__common.QuickInfo" String="Creation Date Time"/>
                 <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=ABP_CREATION_TSTMPL"/>
@@ -3611,18 +3944,21 @@
             <Annotations Target="SAP__self.VH_CATEGORIESType/LocalLastChangedBy">
                 <Annotation Term="SAP__core.Computed"/>
                 <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__UI.Hidden"/>
                 <Annotation Term="SAP__common.Label" String="Changed By"/>
                 <Annotation Term="SAP__common.QuickInfo" String="Local Instance Last Changed By User"/>
                 <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=ABP_LOCINST_LASTCHANGE_USER"/>
             </Annotations>
             <Annotations Target="SAP__self.VH_CATEGORIESType/LocalLastChangedAt">
                 <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.Hidden"/>
                 <Annotation Term="SAP__common.Label" String="Changed On"/>
                 <Annotation Term="SAP__common.QuickInfo" String="Local Instance Last Change Date Time"/>
                 <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=ABP_LOCINST_LASTCHANGE_TSTMPL"/>
             </Annotations>
             <Annotations Target="SAP__self.VH_CATEGORIESType/LastChangedAt">
                 <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.Hidden"/>
                 <Annotation Term="SAP__common.Label" String="Changed On"/>
                 <Annotation Term="SAP__common.QuickInfo" String="Last Change Date Time"/>
                 <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=ABP_LASTCHANGE_TSTMPL"/>
@@ -3830,6 +4166,11 @@
             <Annotations Target="SAP__self.I_DraftAdministrativeDataType/LastChangeDateTime">
                 <Annotation Term="SAP__common.Label" String="Draft Last Changed On"/>
             </Annotations>
+            <Annotations Target="SAP__self.VH_HALLSCbAControl/_Seats">
+                <Annotation Term="SAP__common.Label" String="Dynamic CbA-Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamic Create by Association Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamic Create via Association Control Property"/>
+            </Annotations>
             <Annotations Target="SAP__self.MOVIES_SHOWTIMECbAControl/_SHOWTIMES">
                 <Annotation Term="SAP__common.Label" String="Dynamic CbA-Control"/>
                 <Annotation Term="SAP__common.Heading" String="Dynamic Create by Association Control"/>
@@ -3865,6 +4206,11 @@
                 <Annotation Term="SAP__common.Heading" String="Dynamic Action Control"/>
                 <Annotation Term="SAP__common.QuickInfo" String="Dynamic Action Property"/>
             </Annotations>
+            <Annotations Target="SAP__self.MOVIESOperationControl/change_status">
+                <Annotation Term="SAP__common.Label" String="Dyn. Action Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamic Action Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamic Action Property"/>
+            </Annotations>
             <Annotations Target="SAP__self.MOVIESOperationControl/Edit">
                 <Annotation Term="SAP__common.Label" String="Dyn. Action Control"/>
                 <Annotation Term="SAP__common.Heading" String="Dynamic Action Control"/>
@@ -3884,6 +4230,14 @@
                 <Annotation Term="SAP__common.Label" String="Dyn. Method Control"/>
                 <Annotation Term="SAP__common.Heading" String="Dynamic Method Control"/>
                 <Annotation Term="SAP__common.QuickInfo" String="Dynamic Method Property"/>
+            </Annotations>
+            <Annotations Target="SAP__self.create_ticket(Collection(SAP__self.MY_TICKETSType))/Showtimeid">
+                <Annotation Term="SAP__common.Label" String="UUID"/>
+                <Annotation Term="SAP__common.QuickInfo" String="16 Byte UUID in 16 Bytes (Raw Format)"/>
+            </Annotations>
+            <Annotations Target="SAP__self.create_ticket(Collection(SAP__self.MY_TICKETSType))/SeatID">
+                <Annotation Term="SAP__common.Label" String="UUID"/>
+                <Annotation Term="SAP__common.QuickInfo" String="16 Byte UUID in 16 Bytes (Raw Format)"/>
             </Annotations>
         </Schema>
     </edmx:DataServices>
